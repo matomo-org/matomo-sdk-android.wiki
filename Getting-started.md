@@ -11,10 +11,8 @@ Add this to your app modules build.gradle file, e.g. `~/git/MyApp/app/build.grad
 
 ```groovy
 dependencies {
-    repositories {
-        jcenter()
-    }
-    compile 'org.matomo.sdk:matomo-sdk:VERSION'
+    maven { url 'https://jitpack.io' }
+    implementation 'com.github.matomo-org:matomo-sdk-android:<latest-version>'
 }
 ```
 Replace `VERSION` with the latest release name, see [releases](https://github.com/matomo/matomo-sdk-android/releases) for the latest one.

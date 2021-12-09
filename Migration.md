@@ -40,7 +40,7 @@ Instead of setting a flag on the Piwik instance by calling `Piwik.getInstance(th
 
 For example, use: `piwikTracker.setDryRunTarget(debugBuild ? new ArrayList<Packet>() : null);`
 
-See: https://github.com/piwik/piwik-sdk-android/blob/master/piwik-sdk/src/main/java/org/piwik/sdk/Tracker.java#L542
+See: https://github.com/matomo-org/matomo-sdk-android/blob/532a88ac07ce6f99f558fa70d998f1584ad19749/tracker/src/main/java/org/matomo/sdk/Tracker.java#L528
 
 #### Opt-out
 

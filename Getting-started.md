@@ -15,7 +15,7 @@ dependencies {
     implementation 'com.github.matomo-org:matomo-sdk-android:<latest-version>'
 }
 ```
-Replace `<latest-version>` with the latest release name, see [releases](https://github.com/matomo/matomo-sdk-android/releases) for the latest one.
+Replace `<latest-version>` with the latest release name, see [releases](https://github.com/matomo-org/matomo-sdk-android/releases) for the latest one.
 
 You can also build the sdk yourself from the source code and include it as jar/aar file. You might consider this if there are changes that have not yet been released.
 
@@ -23,8 +23,8 @@ You can also build the sdk yourself from the source code and include it as jar/a
 #### Basic
 
 You can simply have your application extend our 
-[``MatomoApplication``](https://github.com/matomo/matomo-sdk-android/blob/master/matomo-sdk/src/main/java/org/matomo/sdk/MatomoApplication.java) class. You will be forced to implement a few abstract methods.
-[This approach is used](https://github.com/matomo/matomo-sdk-android/blob/master/exampleapp/src/main/java/com/matomo/demo/DemoApp.java) in our demo app.
+[``MatomoApplication``](https://github.com/matomo-org/matomo-sdk-android/blob/master/tracker/src/main/java/org/matomo/sdk/extra/MatomoApplication.java) class. You will be forced to implement a few abstract methods.
+[This approach is used](https://github.com/matomo-org/matomo-sdk-android/blob/master/exampleapp/src/main/java/org/matomo/demo/DemoApp.java) in our demo app.
 
 #### Advanced
 You can also manage the `Tracker` yourself. To ensure that the metrics are not over-counted, it is highly recommended that the tracker is created and managed in the Application class (i.e. not created twice). The `Tracker` itself is thread-safe and can be shared through out your application. It's not recommended to create multiple `Tracker` instances for the same target.
@@ -55,7 +55,7 @@ Don't forget to add application name to your `AndroidManifest.xml` file.
 ```
 
 ### Using Matomo
-The recommended way to use the library is by using the [TrackHelper](https://github.com/matomo/matomo-sdk-android/blob/master/matomo-sdk/src/main/java/org/matomo/sdk/extra/TrackHelper.java) class. It has methods for all common actions which can be chained in a way that facilities the correct order and use.
+The recommended way to use the library is by using the [TrackHelper](https://github.com/matomo-org/matomo-sdk-android/blob/master/tracker/src/main/java/org/matomo/sdk/extra/TrackHelper.java) class. It has methods for all common actions which can be chained in a way that facilities the correct order and use.
 
 Just by using autocompletion on `TrackHelper.` you can probably get pretty far.
 
@@ -75,7 +75,7 @@ public class YourActivity extends Activity {
 ```
 
 #### Track events
-To collect data about user's interaction with interactive components of your app, like button presses or the use of a particular item in a game use [trackEvent](http://matomo.github.io/matomo-sdk-android/org/matomo/sdk/Tracker.html#trackEvent(java.lang.String, java.lang.String, java.lang.String, java.lang.Integer)) 
+To collect data about user's interaction with interactive components of your app, like button presses or the use of a particular item in a game use [trackEvent](https://github.com/matomo-org/matomo-sdk-android/blob/eda7c16a81b027da3795e3563c30e49cf7525778/tracker/src/main/java/org/matomo/sdk/extra/TrackHelper.java#L211) 
 method.
 
 ```java
@@ -85,7 +85,7 @@ TrackHelper.track().event("category", "action").name("label").value(1000f).with(
 
 #### Track goals
 If you want to trigger a conversion manually or track some user interaction simply call the method 
-[trackGoal](http://matomo.github.io/matomo-sdk-android/org/matomo/sdk/Tracker.html#trackGoal(java.lang.Integer)).
+[trackGoal](https://github.com/matomo-org/matomo-sdk-android/blob/eda7c16a81b027da3795e3563c30e49cf7525778/tracker/src/main/java/org/matomo/sdk/extra/TrackHelper.java#L277).
 Read more about what is a [Goal in Matomo](http://matomo.org/docs/tracking-goals-web-analytics/).
 
 ```java
